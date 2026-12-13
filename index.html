@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Midula Villas, courtyard villas in Sri Lanka (concept)</title>
+  <meta name="description" content="Midula is a fictional Compass Digital concept: two lime-washed courtyard villas in southern Sri Lanka, booked whole. Walk the house room by room.">
+  <link rel="canonical" href="https://compass-villas.vercel.app/">
+  <meta name="theme-color" content="#EDE8DE">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://compass-villas.vercel.app/">
+  <meta property="og:title" content="Midula Villas, courtyard villas in Sri Lanka (concept)">
+  <meta property="og:description" content="A Compass Digital portfolio concept: two lime-washed courtyard villas, walked through room by room as you scroll.">
+  <meta property="og:image" content="https://compass-villas.vercel.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-pool-800.webp" as="image" type="image/webp" imagesrcset="assets/img/hero-pool-800.webp 800w, assets/img/hero-pool-1200.webp 1200w" imagesizes="(min-width: 768px) 42vw, 80vw">
+  <link rel="stylesheet" href="style.css?v=1">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Midula Villas",
+        "url": "https://compass-villas.vercel.app/",
+        "description": "A fictional Compass Digital portfolio concept for a courtyard villa stay in Sri Lanka."
+      },
+      {
+        "@type": "Organization",
+        "name": "Midula Villas",
+        "url": "https://compass-villas.vercel.app/",
+        "logo": "https://compass-villas.vercel.app/assets/favicon.svg",
+        "description": "Midula Villas is a fictional brand created as a Compass Digital portfolio concept. It is not a real business and takes no bookings."
+      }
+    ]
+  }
+  </script>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="script.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-row">
+      <a class="brand" href="#main" aria-label="Midula Villas, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="1.5"/><rect x="11" y="11" width="10" height="10"/><path d="M14 29v-5h4v5"/></svg>
+        <span translate="no">Midula</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#house">The house</a></li>
+          <li><a href="#houses">Two houses</a></li>
+          <li><a href="#stay">Staying</a></li>
+          <li><a class="nav-cta" href="#ask">Ask about dates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: a lime wall with a doorway cut into it; the pool court sits behind -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-world">
+          <div class="plane hero-photo" data-z="-420">
+            <img src="assets/img/hero-pool-800.webp" srcset="assets/img/hero-pool-800.webp 800w, assets/img/hero-pool-1200.webp 1200w" sizes="(min-width: 768px) 42vw, 80vw" width="800" height="1067" alt="" fetchpriority="high">
+          </div>
+          <div class="plane wall wall-jamb hero-wall" data-z="-70"></div>
+          <div class="plane wall hero-wall" data-z="0"></div>
+        </div>
+      </div>
+
+      <div class="wrap hero-copy">
+        <h1 id="hero-title" class="display">Courtyard villas in the hills of southern Sri&nbsp;Lanka</h1>
+        <p class="lead">Two lime-washed houses built around open air, shade and still water, each booked whole for one family or one group of friends.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#ask">Ask about your dates</a>
+          <a class="btn-text" href="#house">Walk through the house</a>
+        </div>
+        <p class="concept-note">A Compass Digital concept. The brand, houses and details on this page are illustrative.</p>
+      </div>
+    </section>
+
+    <!-- The walk: pinned depth layers, one doorway per room -->
+    <section class="walk" id="house" aria-labelledby="house-title">
+      <div class="wrap walk-intro">
+        <h2 id="house-title">Walk in from the gate</h2>
+        <p>Move through the house the way a guest arrives: across the water, into the courtyard, to a room and its window.</p>
+      </div>
+
+      <div class="walk-pin">
+        <div class="walk-stage" aria-hidden="true">
+          <div class="walk-world">
+            <div class="plane wall door-gate" data-room="0" data-z="0"></div>
+            <div class="plane wall wall-jamb door-gate" data-room="0" data-z="-70"></div>
+            <div class="plane photo" data-room="0" data-z="-520"><img src="assets/img/path-800.webp" srcset="assets/img/path-800.webp 800w, assets/img/path-1200.webp 1200w" sizes="60vh" width="800" height="1067" alt="" loading="lazy"></div>
+
+            <div class="plane wall door-court" data-room="1" data-z="-1400"></div>
+            <div class="plane wall wall-jamb door-court" data-room="1" data-z="-1470"></div>
+            <div class="plane photo" data-room="1" data-z="-1920"><img src="assets/img/courtyard-800.webp" srcset="assets/img/courtyard-800.webp 800w, assets/img/courtyard-1200.webp 1200w" sizes="60vh" width="800" height="1067" alt="" loading="lazy"></div>
+
+            <div class="plane wall door-room" data-room="2" data-z="-2800"></div>
+            <div class="plane wall wall-jamb door-room" data-room="2" data-z="-2870"></div>
+            <div class="plane photo" data-room="2" data-z="-3320"><img src="assets/img/room-800.webp" srcset="assets/img/room-800.webp 800w, assets/img/room-1200.webp 1200w" sizes="60vh" width="800" height="1067" alt="" loading="lazy"></div>
+
+            <div class="plane wall door-window" data-room="3" data-z="-4200"></div>
+            <div class="plane wall wall-jamb door-window" data-room="3" data-z="-4270"></div>
+            <div class="plane photo" data-room="3" data-z="-4720"><img src="assets/img/window-800.webp" srcset="assets/img/window-800.webp 800w, assets/img/window-1200.webp 1200w" sizes="60vh" width="800" height="1067" alt="" loading="lazy"></div>
+          </div>
+
+          <figure class="plan" aria-hidden="true">
+            <svg viewBox="0 0 120 150" class="plan-svg">
+              <rect class="plan-wall" x="4" y="4" width="112" height="142"/>
+              <rect class="plan-room" data-plan="3" x="14" y="12" width="92" height="22"/>
+              <rect class="plan-room" data-plan="2" x="14" y="42" width="26" height="56"/>
+              <rect class="plan-room" data-plan="1" x="46" y="42" width="60" height="56"/>
+              <rect class="plan-room" data-plan="0" x="46" y="106" width="28" height="32"/>
+              <path class="plan-gate" d="M54 146h12"/>
+              <circle class="plan-tree" cx="76" cy="70" r="7"/>
+            </svg>
+            <figcaption class="plan-label"><span class="plan-where">You are at</span> <span class="plan-name">the gate</span></figcaption>
+          </figure>
+        </div>
+
+        <ol class="rooms">
+          <li class="room" data-room="0" data-name="the gate">
+            <figure class="room-photo"><img src="assets/img/path-800.webp" srcset="assets/img/path-800.webp 800w, assets/img/path-1200.webp 1200w" sizes="(min-width: 768px) 40vw, 100vw" width="800" height="1067" alt="Flat stepping stones crossing a shallow pond between white walls and hanging plants" loading="lazy"></figure>
+            <div class="room-text">
+              <h3>Stepping stones across still water</h3>
+              <p>The gate opens onto a shallow pond. The path crosses it in flat stones, and the noise of the road stays on the other side of the wall.</p>
+            </div>
+          </li>
+          <li class="room" data-room="1" data-name="the courtyard">
+            <figure class="room-photo"><img src="assets/img/courtyard-800.webp" srcset="assets/img/courtyard-800.webp 800w, assets/img/courtyard-1200.webp 1200w" sizes="(min-width: 768px) 40vw, 100vw" width="800" height="1067" alt="A small tree growing from a square bed in a dark pool, under a screen of hanging green vines" loading="lazy"></figure>
+            <div class="room-text">
+              <h3>A courtyard around one tree</h3>
+              <p>Every room opens onto the same square of sky. Rain falls into the middle of the house, and the tree keeps the afternoon in shade.</p>
+            </div>
+          </li>
+          <li class="room" data-room="2" data-name="a bedroom">
+            <figure class="room-photo"><img src="assets/img/room-800.webp" srcset="assets/img/room-800.webp 800w, assets/img/room-1200.webp 1200w" sizes="(min-width: 768px) 40vw, 100vw" width="800" height="1067" alt="A bedroom with a rough lime-plastered wall, linen bedding and morning light" loading="lazy"></figure>
+            <div class="room-text">
+              <h3>Lime-washed rooms that stay cool</h3>
+              <p>Thick walls, washed in lime, hold the night’s cool well into the day. Linen, a reading lamp, a door to the verandah, and little else.</p>
+            </div>
+          </li>
+          <li class="room" data-room="3" data-name="the window">
+            <figure class="room-photo"><img src="assets/img/window-800.webp" srcset="assets/img/window-800.webp 800w, assets/img/window-1200.webp 1200w" sizes="(min-width: 768px) 40vw, 100vw" width="800" height="1067" alt="A tall open window looking out over forested hills, with a book and a cup on the sill" loading="lazy"></figure>
+            <div class="room-text">
+              <h3>A window that faces the hills</h3>
+              <p>Mornings start at the long window: tea, the valley still in cloud, birds before the heat. The house stays quiet until you decide it shouldn’t.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Two houses: sample data -->
+    <section class="houses" id="houses" aria-labelledby="houses-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="houses-title">Two houses inside one garden wall</h2>
+          <p>Each house is let whole, so its courtyard, kitchen and pool are yours for the length of the stay.</p>
+        </div>
+
+        <div class="house-pair" data-sample>
+          <article class="house" aria-labelledby="h-court">
+            <svg class="house-plan" viewBox="0 0 160 120" aria-hidden="true">
+              <rect class="plan-wall" x="4" y="4" width="152" height="112"/>
+              <rect class="plan-room" x="12" y="12" width="40" height="44"/>
+              <rect class="plan-room" x="12" y="64" width="40" height="44"/>
+              <rect class="plan-room" x="108" y="12" width="40" height="44"/>
+              <rect class="plan-court" x="60" y="12" width="40" height="96"/>
+              <rect class="plan-pool" x="66" y="60" width="28" height="40"/>
+              <rect class="plan-room" x="108" y="64" width="40" height="44"/>
+              <circle class="plan-tree" cx="80" cy="34" r="8"/>
+            </svg>
+            <h3 id="h-court">The Courtyard House</h3>
+            <dl class="facts">
+              <div><dt>Bedrooms</dt><dd>3</dd></div>
+              <div><dt>Sleeps</dt><dd>6</dd></div>
+              <div><dt>Water</dt><dd>Plunge pool in the courtyard</dd></div>
+              <div><dt>Suits</dt><dd>Families and friends travelling together</dd></div>
+              <div><dt>Rates</dt><dd>On request</dd></div>
+            </dl>
+          </article>
+          <article class="house" aria-labelledby="h-garden">
+            <svg class="house-plan" viewBox="0 0 160 120" aria-hidden="true">
+              <rect class="plan-wall" x="4" y="4" width="152" height="112"/>
+              <rect class="plan-room" x="12" y="12" width="44" height="40"/>
+              <rect class="plan-room" x="64" y="12" width="44" height="40"/>
+              <rect class="plan-court" x="116" y="12" width="32" height="40"/>
+              <rect class="plan-verandah" x="12" y="58" width="136" height="12"/>
+              <rect class="plan-pool" x="20" y="82" width="96" height="20"/>
+              <circle class="plan-tree" cx="134" cy="92" r="8"/>
+            </svg>
+            <h3 id="h-garden">The Garden House</h3>
+            <dl class="facts">
+              <div><dt>Bedrooms</dt><dd>2</dd></div>
+              <div><dt>Sleeps</dt><dd>4</dd></div>
+              <div><dt>Water</dt><dd>Verandah steps down to a lap pool</dd></div>
+              <div><dt>Suits</dt><dd>Couples and small families</dd></div>
+              <div><dt>Rates</dt><dd>On request</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="sample-note">Concept listing: the houses, rooms and layouts are illustrative sample data.</p>
+      </div>
+    </section>
+
+    <!-- Staying: quiet notes on a leaf-shadow wall -->
+    <section class="stay" id="stay" aria-labelledby="stay-title">
+      <div class="wrap stay-grid">
+        <div class="stay-statement">
+          <h2 id="stay-title">Booked whole, never by the room</h2>
+          <p>The gate closes behind your group and the house is yours. Here is what a stay is meant to feel like.</p>
+        </div>
+        <ul class="stay-list" data-sample>
+          <li><h3>No one else inside the wall</h3><p>One booking, one group. Nobody else uses your courtyard, kitchen or pool.</p></li>
+          <li><h3>A cook, if you ask ahead</h3><p>Breakfast and dinner can be cooked in the house kitchen. Tell us what you eat when you ask about dates.</p></li>
+          <li><h3>Shade before anything else</h3><p>Every room opens to a courtyard, a verandah or a covered walk, so the middle of the day is easy.</p></li>
+          <li><h3>A ride from the airport</h3><p>A pick-up can be arranged once your dates are settled.</p></li>
+        </ul>
+        <p class="sample-note stay-note">Concept service notes: an illustrative sample, not a real offer.</p>
+      </div>
+    </section>
+
+    <!-- Ask: builds a message the visitor sends themselves -->
+    <section class="ask" id="ask" aria-labelledby="ask-title">
+      <div class="wrap ask-grid">
+        <div class="ask-intro">
+          <h2 id="ask-title">Ask about your dates</h2>
+          <p>Fill this in and the page turns it into a message you send yourself, on WhatsApp or by email. Nothing is booked or sent from this page.</p>
+          <p class="contact-state" data-contact>Contact details: <span data-contact-text>to be added</span></p>
+        </div>
+
+        <form class="ask-form" id="ask-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-arrive">Arrival date</label>
+              <input id="f-arrive" name="arrive" type="date" required autocomplete="off">
+              <p class="field-error" id="e-arrive" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-nights">Nights</label>
+              <input id="f-nights" name="nights" type="number" inputmode="numeric" min="1" max="60" value="4" required autocomplete="off">
+              <p class="field-error" id="e-nights" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-guests">Guests</label>
+              <input id="f-guests" name="guests" type="number" inputmode="numeric" min="1" max="10" value="2" required autocomplete="off">
+              <p class="field-error" id="e-guests" hidden></p>
+            </div>
+          </div>
+
+          <fieldset class="field choice">
+            <legend>Which house</legend>
+            <label class="pick"><input type="radio" name="house" value="The Courtyard House" checked> The Courtyard House</label>
+            <label class="pick"><input type="radio" name="house" value="The Garden House"> The Garden House</label>
+            <label class="pick"><input type="radio" name="house" value="Either house"> Either house</label>
+          </fieldset>
+
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your first and last name…">
+            <p class="field-error" id="e-name" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-note">Anything we should know <span class="opt">(optional)</span></label>
+            <textarea id="f-note" name="note" rows="3" placeholder="Children, food, arrival time…"></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Write my message</button>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+
+          <div class="handoff" id="handoff" hidden>
+            <p class="handoff-label">Your message</p>
+            <pre class="handoff-text" id="handoff-text"></pre>
+            <div class="handoff-actions">
+              <a class="btn btn-primary" id="send-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+              <a class="btn btn-quiet" id="send-mail" href="#">Send by email</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand" translate="no">Midula</p>
+        <p class="footer-note">Midula Villas is a fictional brand, made as a Compass Digital portfolio concept. It is not a real business and takes no bookings. Photographs are free-licence stock and do not show a real property.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#house">The house</a></li>
+        <li><a href="#houses">Two houses</a></li>
+        <li><a href="#ask">Ask about dates</a></li>
+        <li><a href="https://github.com/Compass-Digital-SL/compass-villas/blob/main/CREDITS.md">Photo and font credits</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
