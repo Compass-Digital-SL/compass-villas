@@ -225,7 +225,7 @@ h3 {
 .hero-wall.wall-jamb { transform: translateZ(-70px); }
 .hero-copy { position: relative; }
 .hero-copy > * { max-width: 34rem; }
-.hero-copy .display { max-width: 11ch; }
+.hero-copy .display { max-width: 13ch; }
 .hero-copy .lead { margin-top: var(--space-5); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); }
 .concept-note { margin-top: var(--space-6); font-size: var(--step-caption); color: var(--ink-3); max-width: 40ch; }
@@ -277,19 +277,19 @@ h3 {
 .walk.is-3d .room-photo { display: none; }
 
 .door-gate   { --dw: min(36vh, 56vw); --dh: 62vh; --dy: 10vh; --wall: #E8E2D5; }
-.door-court  { --dw: min(72vh, 82vw); --dh: 54vh; --dy: 6vh;  --wall: #EFEADF; }
+.door-court  { --dw: min(58vh, 82vw); --dh: 50vh; --dy: 6vh;  --wall: #EFEADF; }
 .door-room   { --dw: min(30vh, 48vw); --dh: 60vh; --dy: 9vh;  --wall: #E4DDCE; }
 .door-window { --dw: min(60vh, 80vw); --dh: 36vh; --dy: -6vh; --wall: #ECE6D9; }
 .wall-jamb.door-gate, .wall-jamb.door-court, .wall-jamb.door-room, .wall-jamb.door-window { --wall: #D7CFBE; }
 .photo[data-room="0"] { --pw: 80vh; --py: 15vh; }
-.photo[data-room="1"] { --pw: 118vh; --py: 9vh; }
+.photo[data-room="1"] { --pw: 100vh; --py: 9vh; }
 .photo[data-room="2"] { --pw: 78vh; --py: 13vh; }
 .photo[data-room="3"] { --pw: 102vh; --py: -9vh; }
 
 /* signature: the floor plan that marks where you stand */
 .plan {
   position: absolute; right: var(--gutter); bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
-  margin: 0; width: 128px; padding: var(--space-3);
+  margin: 0; width: 152px; padding: var(--space-3);
   background: var(--raised); border: 1px solid var(--hairline); border-radius: var(--radius-card);
 }
 .plan-svg { width: 100%; height: auto; display: block; }
@@ -304,7 +304,7 @@ h3 {
 .plan-pool { fill: #B9C7C0; stroke: var(--ink-3); stroke-width: 1; }
 .plan-verandah { fill: var(--shade); stroke: var(--ink-3); stroke-width: 1; }
 @media (max-width: 767px) {
-  .plan { width: 92px; top: calc(var(--header-h) + var(--space-3)); bottom: auto; padding: var(--space-2); }
+  .plan { width: 112px; top: calc(var(--header-h) + var(--space-3)); bottom: auto; padding: var(--space-2); }
   .plan-label { font-size: 0.75rem; }
   .walk.is-3d .room { bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); }
 }

@@ -203,10 +203,6 @@ const CONFIG = {
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onUpdate: () => {
-            const i = clamp(Math.floor((walk.state.cam + 500) / DOOR), 0, rooms.length - 1);
-            setRoom(i);
-          },
         },
       });
       tl.to(walk.state, { cam: 0, duration: 0.5 })
@@ -226,7 +222,10 @@ const CONFIG = {
           rig.state.y += (ty - rig.state.y) * 0.08;
         }
         if (visible.has(heroEl)) hero.render();
-        if (visible.has(walkSection)) walk.render();
+        if (visible.has(walkSection)) {
+          setRoom(clamp(Math.floor((walk.state.cam + 700) / DOOR), 0, rooms.length - 1));
+          walk.render();
+        }
       };
       gsap.ticker.add(tick);
 
