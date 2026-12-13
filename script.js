@@ -1,10 +1,11 @@
 /* Midula Villas, a Compass Digital concept.
-   Every contact value stays empty until the real business supplies it (see PROJECT-HANDOVER.md). */
+   Enquiries go to Compass Digital (Harsha, 2026-12-13: use Compass Digital's details on every landing page).
+   Instagram stays empty until Compass Digital has a real profile link (see PROJECT-HANDOVER.md). */
 const CONFIG = {
-  whatsapp: '',
-  email: '',
-  phone: '',
-  address: '',
+  whatsapp: '+94 76 365 1998',
+  email: 'info@compassdigital.space',
+  phone: '+94 76 365 1998',
+  address: 'Colombo, Sri Lanka',
   instagram: '',
 };
 
@@ -22,7 +23,7 @@ const CONFIG = {
 
   /* ---------- contact line from CONFIG ---------- */
   const contactText = document.querySelector('[data-contact-text]');
-  const contacts = [CONFIG.whatsapp && `WhatsApp ${CONFIG.whatsapp}`, CONFIG.email, CONFIG.phone, CONFIG.address]
+  const contacts = [CONFIG.whatsapp && `WhatsApp ${CONFIG.whatsapp}`, CONFIG.email, CONFIG.phone !== CONFIG.whatsapp && CONFIG.phone, CONFIG.address]
     .filter(Boolean);
   if (contactText && contacts.length) contactText.textContent = contacts.join(' · ');
 
@@ -89,7 +90,7 @@ const CONFIG = {
       mail.href = `mailto:${encodeURIComponent(CONFIG.email)}?subject=${encodeURIComponent('Dates at Midula')}&body=${encodeURIComponent(text)}`;
       handoff.hidden = false;
       status.textContent = CONFIG.whatsapp || CONFIG.email
-        ? 'Your message is ready. Send it on WhatsApp or by email.'
+        ? 'Your message is ready. Send it to Compass Digital on WhatsApp or by email.'
         : 'Your message is ready. This is a concept, so no recipient is filled in yet.';
     });
   }

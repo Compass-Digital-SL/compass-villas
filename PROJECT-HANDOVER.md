@@ -5,7 +5,7 @@ Concept page for `Compass-Digital-SL/compass-villas`. Deployed from `main` on Ve
 ## Replace before a real launch
 
 - Brand name "Midula" (proposed, not yet approved): `index.html` title, meta, JSON-LD, header, footer; `assets/og.jpg`; `assets/favicon.svg` is a neutral plan mark.
-- Contacts: `script.js` lines 3-9, `CONFIG.whatsapp`, `CONFIG.email`, `CONFIG.phone`, `CONFIG.address`, `CONFIG.instagram` (all empty, shown as "to be added").
+- Contacts: `CONFIG` at the top of `script.js`. WhatsApp, email, phone and address are Compass Digital's (WhatsApp/phone +94 76 365 1998, info@compassdigital.space, Colombo), so form enquiries go to Compass Digital. `CONFIG.instagram` stays empty until Compass Digital has a real profile link. Swap in the client's own details if a real business takes the page over.
 - Photographs: all seven images in `assets/img/` are free-licence stock reused from other Compass Digital concept pages (see `CREDITS.md`). A real villa needs its own photos of the gate, courtyard, rooms and view.
 - House listing: `index.html`, section `#houses` (marked `data-sample`): house names, bedrooms, sleeps, pools.
 - Stay notes: `index.html`, section `#stay` (marked `data-sample`): cook, airport pick-up and other services are illustrative.

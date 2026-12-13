@@ -59,11 +59,13 @@ test('no placeholders or invented contacts', () => {
   assert.doesNotMatch(html, /review|testimonial|rating|stars?\b/i);
 });
 
-test('CONFIG contact values are empty', () => {
+test('CONFIG holds the Compass Digital contact details', () => {
   const block = js.match(/const CONFIG = \{([\s\S]*?)\};/)[1];
-  for (const key of ['whatsapp', 'email', 'phone', 'address', 'instagram']) {
-    assert.match(block, new RegExp(`${key}:\\s*''`), `${key} should be empty`);
-  }
+  assert.match(block, /whatsapp:\s*'\+94 76 365 1998'/);
+  assert.match(block, /email:\s*'info@compassdigital\.space'/);
+  assert.match(block, /phone:\s*'\+94 76 365 1998'/);
+  assert.match(block, /address:\s*'Colombo, Sri Lanka'/);
+  assert.match(block, /instagram:\s*''/, 'no Instagram link until a real one exists');
 });
 
 test('JSON-LD parses and says it is a concept', () => {
