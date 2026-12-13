@@ -168,7 +168,7 @@ const CONFIG = {
     planRooms.forEach((r) => r.classList.toggle('is-here', +r.dataset.plan === i));
     if (planName && rooms[i]) {
       planName.textContent = rooms[i].dataset.name;
-      planWhere.textContent = i === 0 ? 'You are at' : 'You are in';
+      planWhere.textContent = (i === 0 || i === 3) ? 'You are at' : 'You are in';
     }
   }
 
