@@ -22,6 +22,22 @@ Unsplash License gives no property or model release.
 | `window-*` | Walk: window | Stephen Pontes | https://unsplash.com/photos/green-forest-mountain-view-from-a-window-with-a-book-VjLCc0HwXdo | compass-spa, 2026-12-06 |
 | `leaves-640` | Leaf shadow on the walls (greyscale, blurred) | bahareh moradian | https://unsplash.com/photos/shadows-of-leaves-on-a-textured-wall-mzBTIkHinRU | compass-yoga, 2026-12-07 |
 
+### Gallery ("A stay, in photographs")
+
+Downloaded on 2026-12-13 through a browser from each photo's Unsplash page, which showed "Free to
+use under the Unsplash License" (none are Unsplash+). Cropped to 4:3 and re-encoded as WebP. These
+photos show real, named villas and hotels in Sri Lanka, so the page labels them as stock photos of
+other properties, not Midula.
+
+| File | Shows | Photographer | Unsplash page |
+|---|---|---|---|
+| `gal-pavilion-*` | Garden pavilion and pool at dusk | Dinuka Lankaloka | https://unsplash.com/photos/HKr5cn6S0q0 |
+| `gal-verandah-*` | Columned verandah, lawn and pool | Dinuka Lankaloka | https://unsplash.com/photos/pm3vGgDnb3o |
+| `gal-deck-*` | Teak loungers on a pool deck | Dinuka Lankaloka | https://unsplash.com/photos/KRezxB3pr5A |
+| `gal-bedroom-*` | Bedroom under a timber loft | Dinuka Lankaloka | https://unsplash.com/photos/s2e8AiqYWOo |
+| `gal-bath-*` | Stone bath under an open roof | Dinuka Lankaloka | https://unsplash.com/photos/8_H82qQRj6w |
+| `gal-night-*` | Lit house and pool at night | sidath vimukthi | https://unsplash.com/photos/4bW1uBe4KJc |
+
 ## Typefaces
 
 - Instrument Serif (The Instrument Serif Project Authors), display. SIL Open Font License 1.1, via `@fontsource/instrument-serif` 5.3.1.

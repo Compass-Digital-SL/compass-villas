@@ -326,6 +326,77 @@ h3 {
   .house-pair { gap: var(--space-8); }
 }
 
+/* ---------- album: strip by default, a turning ring on wide screens ---------- */
+.album { padding: var(--space-9) 0 var(--space-9); border-top: 1px solid var(--hairline); }
+.album-stage {
+  margin-top: var(--space-7);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+  scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+}
+.album-stage::-webkit-scrollbar { display: none; }
+.album-ring { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-5); width: max-content; }
+.album-card { --cw: min(78vw, 420px); width: var(--cw); scroll-snap-align: start; }
+.album-open {
+  display: block; width: 100%; padding: 0; border: 0; background: var(--shade);
+  border-radius: var(--radius-card); overflow: hidden; cursor: zoom-in;
+  box-shadow: 0 1px 0 var(--hairline);
+}
+.album-open img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.album-cap { margin: var(--space-3) 0 0; font-size: var(--step-caption); color: var(--ink-3); }
+.album-controls { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-6); }
+.album-step {
+  flex: none; width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid var(--ink-3); background: transparent; color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+  transition: background-color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out);
+}
+.album-step:hover { background: var(--raised); border-color: var(--ink); }
+.album-step svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.album-now { margin: 0; min-width: 0; font-variant-numeric: tabular-nums; }
+.album-num { color: var(--olive-deep); font-weight: 500; margin-right: var(--space-3); }
+.album-name { font-family: var(--font-display); font-size: 1.375rem; }
+
+.album.is-ring .album-pin {
+  height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  padding-top: var(--header-h); overflow: hidden;
+}
+.album.is-ring .album-stage {
+  margin-top: 0; padding: 0; overflow: visible; scroll-snap-type: none;
+  height: min(58vh, 520px); display: grid; place-items: center;
+  perspective: 1500px; perspective-origin: 50% 35%;
+  cursor: grab; touch-action: pan-y; user-select: none;
+}
+.album.is-ring .album-stage.is-dragging { cursor: grabbing; }
+.album.is-ring .album-ring {
+  --cw: min(34vw, 30rem, 62vh);
+  position: relative; display: block; width: var(--cw); height: calc(var(--cw) * 0.75 + 2.5rem);
+  transform-style: preserve-3d; will-change: transform;
+}
+.album.is-ring .album-card {
+  --cw: min(34vw, 30rem, 62vh);
+  position: absolute; left: 0; top: 0;
+  transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--r, 600px));
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.album.is-ring .album-open { cursor: pointer; transition: box-shadow var(--dur-base) var(--ease-out); }
+.album.is-ring .album-card.is-front .album-open { cursor: zoom-in; box-shadow: 0 30px 60px -28px rgb(36 38 28 / 0.55); }
+.album.is-ring .album-cap { text-align: center; opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+.album.is-ring .album-card.is-front .album-cap { opacity: 1; }
+.album.is-ring .album-controls { justify-content: center; }
+.album.is-ring .album-now { min-width: 22rem; text-align: center; }
+
+.lightbox {
+  border: 0; padding: var(--space-5); width: min(1100px, 94vw); max-width: none;
+  background: var(--ground); color: var(--ink); border-radius: var(--radius-card);
+}
+.lightbox::backdrop { background: rgb(36 38 28 / 0.84); }
+.lightbox-figure { margin: 0; }
+.lightbox-img { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; border-radius: 8px; background: var(--shade); }
+.lightbox-cap { margin-top: var(--space-3); color: var(--ink-2); font-size: var(--step-caption); }
+.lightbox-bar { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: flex-end; margin-top: var(--space-4); }
+
 /* ---------- stay ---------- */
 .stay {
   padding: var(--space-9) 0;

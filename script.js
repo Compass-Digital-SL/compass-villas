@@ -72,7 +72,7 @@ const CONFIG = {
       const nights = +f.nights.value;
       const leave = new Date(arrive.getTime() + nights * 86400000);
       const lines = [
-        'Hello Midula, I would like to ask about dates.',
+        'Hello, this is a booking request for Midula Villas.',
         '',
         `House: ${f.house.value}`,
         `Arriving: ${dateFmt.format(arrive)}`,
@@ -87,13 +87,94 @@ const CONFIG = {
       out.textContent = text;
       const phone = CONFIG.whatsapp.replace(/[^\d]/g, '');
       wa.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-      mail.href = `mailto:${encodeURIComponent(CONFIG.email)}?subject=${encodeURIComponent('Dates at Midula')}&body=${encodeURIComponent(text)}`;
+      mail.href = `mailto:${encodeURIComponent(CONFIG.email)}?subject=${encodeURIComponent('Booking request: Midula Villas')}&body=${encodeURIComponent(text)}`;
       handoff.hidden = false;
       status.textContent = CONFIG.whatsapp || CONFIG.email
-        ? 'Your message is ready. Send it to Compass Digital on WhatsApp or by email.'
-        : 'Your message is ready. This is a concept, so no recipient is filled in yet.';
+        ? 'Your booking request is ready. Send it to Compass Digital on WhatsApp or by email.'
+        : 'Your booking request is ready. This is a concept, so no recipient is filled in yet.';
     });
   }
+
+
+  /* ---------- album: a strip of photos (a 3D ring on wide screens) and a lightbox ---------- */
+  const album = (() => {
+    const section = document.querySelector('.album');
+    if (!section) return null;
+    const stage = section.querySelector('.album-stage');
+    const ring = section.querySelector('.album-ring');
+    const cards = [...ring.querySelectorAll('.album-card')];
+    const opens = cards.map((c) => c.querySelector('.album-open'));
+    const num = section.querySelector('.album-num');
+    const name = section.querySelector('.album-name');
+    const box = document.getElementById('lightbox');
+    const N = cards.length;
+    const wrap = (i) => ((i % N) + N) % N;
+    const api = { section, stage, ring, cards, N, front: 0, ringOn: false, go: null, dragged: false };
+
+    api.show = (i) => {
+      api.front = wrap(i);
+      num.textContent = `${api.front + 1} / ${N}`;
+      name.textContent = opens[api.front].dataset.cap;
+      cards.forEach((c, k) => c.classList.toggle('is-front', k === api.front));
+    };
+
+    /* strip: arrows scroll the row, the counter follows the scroll */
+    const stripTo = (i) => {
+      const k = clamp(i, 0, N - 1);
+      stage.scrollTo({ left: cards[k].offsetLeft - cards[0].offsetLeft, behavior: reduceQuery.matches ? 'auto' : 'smooth' });
+    };
+    stage.addEventListener('scroll', () => {
+      if (api.ringOn) return;
+      const x = stage.scrollLeft;
+      let best = 0;
+      cards.forEach((c, k) => {
+        if (Math.abs(c.offsetLeft - cards[0].offsetLeft - x) < Math.abs(cards[best].offsetLeft - cards[0].offsetLeft - x)) best = k;
+      });
+      if (best !== api.front) api.show(best);
+    }, { passive: true });
+
+    const step = (d) => (api.ringOn && api.go ? api.go(api.front + d) : stripTo(api.front + d));
+    section.querySelectorAll('.album-step').forEach((b) => b.addEventListener('click', () => step(+b.dataset.step)));
+
+    /* lightbox */
+    let boxAt = 0;
+    const boxImg = box && box.querySelector('.lightbox-img');
+    const boxCap = box && box.querySelector('.lightbox-cap');
+    const openBox = (i) => {
+      boxAt = wrap(i);
+      const b = opens[boxAt];
+      if (!box || typeof box.showModal !== 'function') { location.href = b.dataset.full; return; }
+      boxImg.src = b.dataset.full;
+      boxImg.alt = b.querySelector('img').alt;
+      boxCap.textContent = `${boxAt + 1} / ${N}. ${b.dataset.cap}. Stock photo of another villa, not Midula.`;
+      if (!box.open) box.showModal();
+    };
+    if (box) {
+      box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+      box.querySelectorAll('.lightbox-step').forEach((b) => b.addEventListener('click', () => openBox(boxAt + +b.dataset.step)));
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') openBox(boxAt + 1);
+        if (e.key === 'ArrowLeft') openBox(boxAt - 1);
+      });
+      box.addEventListener('close', () => {
+        if (api.ringOn && api.go) api.go(boxAt); else stripTo(boxAt);
+        opens[boxAt].focus({ preventScroll: true });
+      });
+    }
+
+    opens.forEach((b, k) => {
+      b.addEventListener('click', (e) => {
+        if (api.dragged) { e.preventDefault(); return; }
+        if (api.ringOn && k !== api.front) { api.go(k); return; }
+        openBox(k);
+      });
+      b.addEventListener('focus', () => { if (api.ringOn && k !== api.front) api.go(k); });
+    });
+
+    api.show(0);
+    return api;
+  })();
 
   /* ---------- depth rigs: CSS 3D planes moved by a camera value ---------- */
   const PERSPECTIVE = 1000;
@@ -239,4 +320,105 @@ const CONFIG = {
       };
     }
   );
+
+  /* album ring: six photos on a turning cylinder, scroll and drag turn it (wide screens only) */
+  if (album && CSS.supports('transform-style', 'preserve-3d')) {
+    mm.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {
+      const { section, stage, ring, cards, N } = album;
+      const STEP = 360 / N;
+      const st = { scroll: 0, drag: 0, angle: 0 };
+      let radius = 0;
+      section.classList.add('is-ring');
+      album.ringOn = true;
+      stage.scrollLeft = 0;
+
+      const measure = () => {
+        const w = cards[0].offsetWidth;
+        radius = (w / 2) / Math.tan(Math.PI / N) * 1.12;
+        ring.style.setProperty('--r', radius.toFixed(1) + 'px');
+      };
+      measure();
+
+      const turnTo = (target) => {
+        /* shortest way round to the angle that puts card i in front */
+        const now = st.scroll + st.drag;
+        let d = (target - now) % 360;
+        if (d > 180) d -= 360;
+        if (d < -180) d += 360;
+        gsap.to(st, { drag: st.drag + d, duration: 0.7, ease: 'power3.out', overwrite: true });
+      };
+      album.go = (i) => turnTo(-((((i % N) + N) % N)) * STEP);
+
+      ScrollTrigger.create({
+        trigger: section.querySelector('.album-pin'),
+        start: 'top top',
+        end: () => '+=' + innerHeight * 2.2,
+        pin: true,
+        scrub: 0.6,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onRefresh: measure,
+        snap: { snapTo: 1 / (N - 1), duration: { min: 0.2, max: 0.5 }, delay: 0.15, ease: 'power2.out' },
+        onUpdate: (self) => { st.scroll = -self.progress * STEP * (N - 1); },
+      });
+
+      /* drag to turn */
+      let downX = 0, downDrag = 0, dragging = false;
+      const onDown = (e) => {
+        if (e.button !== 0) return;
+        dragging = true; album.dragged = false;
+        downX = e.clientX; downDrag = st.drag;
+        gsap.killTweensOf(st);
+      };
+      const onMove = (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - downX;
+        if (Math.abs(dx) > 6) { album.dragged = true; stage.classList.add('is-dragging'); }
+        if (album.dragged) st.drag = downDrag + dx * 0.2;
+      };
+      const onUp = () => {
+        if (!dragging) return;
+        dragging = false;
+        stage.classList.remove('is-dragging');
+        const total = st.scroll + st.drag;
+        gsap.to(st, { drag: Math.round(total / STEP) * STEP - st.scroll, duration: 0.5, ease: 'power3.out' });
+        setTimeout(() => { album.dragged = false; }, 0);
+      };
+      stage.addEventListener('pointerdown', onDown);
+      addEventListener('pointermove', onMove, { passive: true });
+      addEventListener('pointerup', onUp);
+      addEventListener('pointercancel', onUp);
+
+      let onScreen = false;
+      const seen = new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; });
+      seen.observe(section);
+
+      const tick = () => {
+        if (!onScreen) return;
+        st.angle += (st.scroll + st.drag - st.angle) * 0.14;
+        ring.style.transform = `translateZ(${(-radius).toFixed(1)}px) rotateY(${st.angle.toFixed(2)}deg)`;
+        const f = (((Math.round(-st.angle / STEP)) % N) + N) % N;
+        if (f !== album.front) album.show(f);
+        cards.forEach((c, k) => {
+          const cos = Math.cos(((st.angle + k * STEP) * Math.PI) / 180);
+          c.style.opacity = (0.3 + 0.7 * Math.max(0, cos)).toFixed(3);
+        });
+      };
+      gsap.ticker.add(tick);
+
+      return () => {
+        gsap.ticker.remove(tick);
+        seen.disconnect();
+        stage.removeEventListener('pointerdown', onDown);
+        removeEventListener('pointermove', onMove);
+        removeEventListener('pointerup', onUp);
+        removeEventListener('pointercancel', onUp);
+        section.classList.remove('is-ring');
+        album.ringOn = false; album.go = null;
+        ring.removeAttribute('style');
+        cards.forEach((c) => c.style.removeProperty('opacity'));
+        album.show(0);
+      };
+    });
+  }
 })();

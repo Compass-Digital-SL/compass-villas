@@ -65,3 +65,12 @@ the window to the hills. Tropical modernism, thick walls and openings cut into t
 - No glass, glows, gradients on text or surfaces beyond the soft daylight on the walls.
 - No reviews, ratings or invented facts; sample data is labelled where it appears.
 - Don't reuse Instrument Serif as the display face on another Compass Digital page.
+
+## Gallery ring (added 2026-12-13)
+
+Between "Two houses" and "Staying", six stock photos of real Sri Lankan villas sit on a CSS 3D
+cylinder (`rotateY(i × 60°) translateZ(r)`, back faces hidden). On screens 768px and wider with
+motion allowed, the section pins and scrolling turns the ring one card at a time (snapped); the
+visitor can also drag it or use the arrows, and the front photo opens in a `<dialog>` lightbox.
+Below 768px, with reduced motion, or without 3D support it is a horizontal scroll-snap strip with
+the same arrows and lightbox. Captions say the photos show other properties, not Midula.

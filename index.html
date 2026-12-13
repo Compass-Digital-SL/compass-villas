@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero-pool-800.webp" as="image" type="image/webp" imagesrcset="assets/img/hero-pool-800.webp 800w, assets/img/hero-pool-1200.webp 1200w" imagesizes="(min-width: 768px) 42vw, 80vw">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -46,7 +46,7 @@
 
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -61,8 +61,9 @@
         <ul class="nav-list">
           <li><a href="#house">The house</a></li>
           <li><a href="#houses">Two houses</a></li>
+          <li><a href="#photos">Photos</a></li>
           <li><a href="#stay">Staying</a></li>
-          <li><a class="nav-cta" href="#ask">Ask about dates</a></li>
+          <li><a class="nav-cta" href="#ask">Booking request</a></li>
         </ul>
       </nav>
     </div>
@@ -85,7 +86,7 @@
         <h1 id="hero-title" class="display">Courtyard villas in the hills of southern Sri&nbsp;Lanka</h1>
         <p class="lead">Two lime-washed houses built around open air, shade and still water, each booked whole for one family or one group of friends.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#ask">Ask about your dates</a>
+          <a class="btn btn-primary" href="#ask">Request a booking</a>
           <a class="btn-text" href="#house">Walk through the house</a>
         </div>
         <p class="concept-note">A Compass Digital concept. The brand, houses and details on this page are illustrative.</p>
@@ -219,6 +220,78 @@
       </div>
     </section>
 
+    <!-- Album: stock photographs of real Sri Lankan villas on a turning ring -->
+    <section class="album" id="photos" aria-labelledby="photos-title">
+      <div class="wrap section-head">
+        <h2 id="photos-title">A stay, in photographs</h2>
+        <p>Scroll, drag or use the arrows to turn the ring, and open any photo full size. These are free stock photos of other villas in southern Sri Lanka, there to show the feel. None of them is Midula.</p>
+      </div>
+      <div class="album-pin">
+        <div class="album-stage" id="album-stage">
+          <ol class="album-ring" aria-label="Villa photographs">
+          <li class="album-card" style="--i:0">
+            <button class="album-open" type="button" data-full="assets/img/gal-pavilion-1100.webp" data-cap="The garden pavilion at dusk" aria-label="Open photo 1 of 6: The garden pavilion at dusk">
+              <img src="assets/img/gal-pavilion-640.webp" srcset="assets/img/gal-pavilion-640.webp 640w, assets/img/gal-pavilion-1100.webp 1100w" sizes="(min-width: 768px) 34vw, 80vw" width="640" height="480" alt="A white garden pavilion with louvred doors beside a long green pool at dusk" loading="lazy" decoding="async" draggable="false">
+            </button>
+            <p class="album-cap">The garden pavilion at dusk</p>
+          </li>
+          <li class="album-card" style="--i:1">
+            <button class="album-open" type="button" data-full="assets/img/gal-verandah-1100.webp" data-cap="Verandah to the pool" aria-label="Open photo 2 of 6: Verandah to the pool">
+              <img src="assets/img/gal-verandah-640.webp" srcset="assets/img/gal-verandah-640.webp 640w, assets/img/gal-verandah-1100.webp 1100w" sizes="(min-width: 768px) 34vw, 80vw" width="640" height="480" alt="A columned verandah opening onto a lawn, stepping stones and a reflecting pool under palms" loading="lazy" decoding="async" draggable="false">
+            </button>
+            <p class="album-cap">Verandah to the pool</p>
+          </li>
+          <li class="album-card" style="--i:2">
+            <button class="album-open" type="button" data-full="assets/img/gal-deck-1100.webp" data-cap="Teak deck by the water" aria-label="Open photo 3 of 6: Teak deck by the water">
+              <img src="assets/img/gal-deck-640.webp" srcset="assets/img/gal-deck-640.webp 640w, assets/img/gal-deck-1100.webp 1100w" sizes="(min-width: 768px) 34vw, 80vw" width="640" height="480" alt="Teak loungers with lavender towels on a wooden pool deck, a lime-washed house behind" loading="lazy" decoding="async" draggable="false">
+            </button>
+            <p class="album-cap">Teak deck by the water</p>
+          </li>
+          <li class="album-card" style="--i:3">
+            <button class="album-open" type="button" data-full="assets/img/gal-bedroom-1100.webp" data-cap="Bedroom under the loft" aria-label="Open photo 4 of 6: Bedroom under the loft">
+              <img src="assets/img/gal-bedroom-640.webp" srcset="assets/img/gal-bedroom-640.webp 640w, assets/img/gal-bedroom-1100.webp 1100w" sizes="(min-width: 768px) 34vw, 80vw" width="640" height="480" alt="A double-height bedroom with a timber loft, a slatted bed and a balcony into the trees" loading="lazy" decoding="async" draggable="false">
+            </button>
+            <p class="album-cap">Bedroom under the loft</p>
+          </li>
+          <li class="album-card" style="--i:4">
+            <button class="album-open" type="button" data-full="assets/img/gal-bath-1100.webp" data-cap="Bath under the open roof" aria-label="Open photo 5 of 6: Bath under the open roof">
+              <img src="assets/img/gal-bath-640.webp" srcset="assets/img/gal-bath-640.webp 640w, assets/img/gal-bath-1100.webp 1100w" sizes="(min-width: 768px) 34vw, 80vw" width="640" height="480" alt="A stone bath in a sunlit open-roof bathroom with a rough stone wall" loading="lazy" decoding="async" draggable="false">
+            </button>
+            <p class="album-cap">Bath under the open roof</p>
+          </li>
+          <li class="album-card" style="--i:5">
+            <button class="album-open" type="button" data-full="assets/img/gal-night-1100.webp" data-cap="The pool after dark" aria-label="Open photo 6 of 6: The pool after dark">
+              <img src="assets/img/gal-night-640.webp" srcset="assets/img/gal-night-640.webp 640w, assets/img/gal-night-1100.webp 1100w" sizes="(min-width: 768px) 34vw, 80vw" width="640" height="480" alt="A lit house at night with doors folded open onto a turquoise pool" loading="lazy" decoding="async" draggable="false">
+            </button>
+            <p class="album-cap">The pool after dark</p>
+          </li>
+          </ol>
+        </div>
+        <div class="wrap album-controls">
+          <button class="album-step" type="button" data-step="-1" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <p class="album-now" aria-live="polite"><span class="album-num">1 / 6</span> <span class="album-name">The garden pavilion at dusk</span></p>
+          <button class="album-step" type="button" data-step="1" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="wrap sample-note">Photographs by Dinuka Lankaloka and sidath vimukthi on Unsplash, free under the Unsplash License. They show other properties.</p>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-cap">
+      <figure class="lightbox-figure">
+        <img class="lightbox-img" src="assets/img/gal-pavilion-1100.webp" width="1100" height="825" alt="">
+        <figcaption class="lightbox-cap" id="lightbox-cap"></figcaption>
+      </figure>
+      <div class="lightbox-bar">
+        <button class="btn btn-quiet lightbox-step" type="button" data-step="-1">Previous</button>
+        <button class="btn btn-quiet lightbox-step" type="button" data-step="1">Next</button>
+        <button class="btn btn-primary lightbox-close" type="button">Close</button>
+      </div>
+    </dialog>
+
     <!-- Staying: quiet notes on a leaf-shadow wall -->
     <section class="stay" id="stay" aria-labelledby="stay-title">
       <div class="wrap stay-grid">
@@ -228,7 +301,7 @@
         </div>
         <ul class="stay-list" data-sample>
           <li><h3>No one else inside the wall</h3><p>One booking, one group. Nobody else uses your courtyard, kitchen or pool.</p></li>
-          <li><h3>A cook, if you ask ahead</h3><p>Breakfast and dinner can be cooked in the house kitchen. Tell us what you eat when you ask about dates.</p></li>
+          <li><h3>A cook, if you ask ahead</h3><p>Breakfast and dinner can be cooked in the house kitchen. Tell us what you eat in your booking request.</p></li>
           <li><h3>Shade before anything else</h3><p>Every room opens to a courtyard, a verandah or a covered walk, so the middle of the day is easy.</p></li>
           <li><h3>A ride from the airport</h3><p>A pick-up can be arranged once your dates are settled.</p></li>
         </ul>
@@ -240,8 +313,8 @@
     <section class="ask" id="ask" aria-labelledby="ask-title">
       <div class="wrap ask-grid">
         <div class="ask-intro">
-          <h2 id="ask-title">Ask about your dates</h2>
-          <p>Fill this in and the page turns it into a message you send yourself, on WhatsApp or by email. Nothing is booked or sent from this page.</p>
+          <h2 id="ask-title">Send a booking request</h2>
+          <p>Pick your dates and house, and the page writes a booking request for you to send to Compass Digital on WhatsApp or by email. Nothing is paid, confirmed or sent from this page.</p>
           <p class="contact-state" data-contact>Enquiries go to Compass Digital: <span data-contact-text>WhatsApp or email</span></p>
         </div>
 
@@ -282,11 +355,11 @@
             <textarea id="f-note" name="note" rows="3" placeholder="Children, food, arrival time…"></textarea>
           </div>
 
-          <button class="btn btn-primary" type="submit">Write my message</button>
+          <button class="btn btn-primary" type="submit">Write my booking request</button>
           <p class="form-status" id="form-status" aria-live="polite"></p>
 
           <div class="handoff" id="handoff" hidden>
-            <p class="handoff-label">Your message</p>
+            <p class="handoff-label">Your booking request</p>
             <pre class="handoff-text" id="handoff-text"></pre>
             <div class="handoff-actions">
               <a class="btn btn-primary" id="send-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
@@ -302,12 +375,13 @@
     <div class="wrap footer-grid">
       <div>
         <p class="footer-brand" translate="no">Midula</p>
-        <p class="footer-note">Midula Villas is a fictional brand, made as a Compass Digital portfolio concept. It is not a real business and takes no bookings. Photographs are free-licence stock and do not show a real property.</p>
+        <p class="footer-note">Midula Villas is a fictional brand, made as a Compass Digital portfolio concept. It is not a real business and takes no bookings. Photographs are free-licence stock of other places, used to show the feel. None of them shows Midula.</p>
       </div>
       <ul class="footer-links">
         <li><a href="#house">The house</a></li>
         <li><a href="#houses">Two houses</a></li>
-        <li><a href="#ask">Ask about dates</a></li>
+        <li><a href="#photos">Photos</a></li>
+        <li><a href="#ask">Booking request</a></li>
         <li><a href="https://github.com/Compass-Digital-SL/compass-villas/blob/main/CREDITS.md">Photo and font credits</a></li>
       </ul>
     </div>

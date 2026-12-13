@@ -75,3 +75,15 @@ test('JSON-LD parses and says it is a concept', () => {
   assert.match(org.description, /fictional/i);
   assert.ok(!('address' in org) && !('telephone' in org) && !('aggregateRating' in org));
 });
+
+test('gallery has six credited photos and a booking request', () => {
+  const cards = html.match(/class="album-card"/g) || [];
+  assert.equal(cards.length, 6);
+  const credits = readFileSync(join(root, 'CREDITS.md'), 'utf8');
+  for (const m of html.matchAll(/data-full="assets\/img\/(gal-[a-z]+)-1100\.webp"/g)) {
+    assert.ok(credits.includes('`' + m[1] + '-*`'), `no credit for ${m[1]}`);
+  }
+  assert.match(html, /None of them is Midula/);
+  assert.match(html, /<dialog class="lightbox"/);
+  assert.match(html, /id="ask-title">Send a booking request</);
+});
